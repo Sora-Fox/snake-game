@@ -130,7 +130,8 @@ int main() try {
   const auto win = newwin(height, width, 0, 0);
   auto model = snake::game_model(height, width / 2);
   auto is_running = true;
-  while (model.step() && is_running) {
+  while (is_running) {
+    model.step();
     snake::draw_frame(win, model);
     is_running = snake::parse_input(model) != snake::input_result::exit;
   }
