@@ -188,15 +188,16 @@ void snake::x11_view::render(const game_model& model, const game_theme& theme) {
       model.cols() * tile_size + 1, model.rows() * tile_size + 1);
 
   if (model.is_game_over()) {
-    static const uint16_t glyphs[256][5] = { ['G'] = { 0b111, 0b100, 0b101, 0b101,
-                                                 0b111 },
+    static const uint16_t glyphs[256][5] = {
+      ['G'] = { 0b111, 0b100, 0b101, 0b101, 0b111 },
       ['A'] = { 0b111, 0b101, 0b111, 0b101, 0b101 },
       ['M'] = { 0b101, 0b111, 0b111, 0b101, 0b101 },
       ['E'] = { 0b111, 0b100, 0b111, 0b100, 0b111 },
       ['O'] = { 0b111, 0b101, 0b101, 0b101, 0b111 },
       ['V'] = { 0b101, 0b101, 0b101, 0b101, 0b010 },
       ['R'] = { 0b111, 0b101, 0b110, 0b101, 0b101 },
-      [' '] = { 0b000, 0b000, 0b000, 0b000, 0b000 } };
+      [' '] = { 0b000, 0b000, 0b000, 0b000, 0b000 },
+    };
     // XSetForeground(display_, gc_, 0x000000);
     //   XFillRectangle(display_, win_, gc_, attrs.width / 2 - 100, attrs.height / 2 - 30,
     //   200, 60);
